@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "LiPS-25 dataset and benchmark tasks."
+authors:
+  - family-names: "Fragapane"
+    given-names: "Natascia L."
+title: "LiPS-25"
+version: "1.0.0"
+date-released: 2025-07-08
+url: "https://github.com/nfragapane/lips_25"
