@@ -17,7 +17,6 @@ cp $s ${rundir}
 
 # passing all variables defined above to in_diffusion
 $lmp_exec -in ${lmp_in} \
-   -var rand $(od -vAn -N4 -td4 < /dev/urandom | sed "s/-//") \
    -var units ${units} \
    -var system ${system} \
    -var structure ${s} \
