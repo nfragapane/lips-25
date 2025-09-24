@@ -1,0 +1,50 @@
+units metal 
+boundary p p p 
+atom_style atomic 
+newton off
+atom_modify map yes
+
+read_data rhs_relaxation.data
+
+mass 1 6.941
+mass 2 30.974
+mass 3 32.065
+
+pair_style graph_pes
+pair_coeff * * /path/to/graph-pes/model.pt Li P S
+
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+timestep 0.001
+
+variable nAtoms equal atoms
+variable Nfreq equal 10
+variable Nevery equal 10
+variable Nrepeat equal ${Nfreq}/${Nevery}
+variable Ndump equal 10
+
+compute T all temp 
+fix TempAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} c_T 
+
+variable P equal press 
+fix PressAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} v_P 
+
+variable v equal vol
+fix vAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} v_v
+
+compute PE all pe pair 
+fix PEAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} c_PE
+compute PEa all pe/atom pair
+
+thermo_style custom step cpu temp f_TempAve f_PEAve press f_PressAve vol f_vAve 
+thermo_modify flush yes
+thermo ${Nfreq}
+
+velocity all create ${temp} 452624 
+
+dump 1 all custom 1000 pos.custom id type xu yu zu vx vy vz
+
+fix 1 all npt temp ${temp} ${temp} 0.1 iso ${press} ${press} 1
+run 100000 # 100 ps
+unfix 1
