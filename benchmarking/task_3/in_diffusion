@@ -1,0 +1,67 @@
+units ${units}
+atom_style atomic
+newton off
+
+read_data ${structure}
+reset_timestep 0
+
+mass 1 6.941
+mass 2 30.974
+mass 3 32.065
+
+group lithium type 1
+group phosphorus type 2
+group sulfur type 3
+
+pair_style graph_pes
+pair_coeff * * /path/to/graph-pes/model.pt Li P S
+
+neighbor 2.0 bin 
+neigh_modify every 1 delay 0 check yes 
+
+variable Nfreq equal 10
+variable Nprint equal 10
+variable Nevery equal 10
+variable Nrepeat equal ${Nfreq}/${Nevery}
+variable Ndump equal 10
+variable nAtoms equal atoms
+
+timestep 0.001 
+
+fix removeMomentum all momentum 1 linear 1 1 1 
+
+compute T all temp 
+fix TempAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} c_T 
+
+variable P equal press 
+fix PressAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} v_P 
+
+variable v equal vol
+fix vAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} v_v
+
+compute PE all pe pair 
+fix PEAve all ave/time ${Nevery} ${Nrepeat} ${Nfreq} c_PE
+compute PEa all pe/atom pair
+
+compute msd_li lithium msd com yes
+compute msd_p phosphorus msd com yes
+compute msd_s sulfur msd com yes
+
+thermo_style custom step cpu temp f_TempAve f_PEAve press f_PressAve vol f_vAve c_msd_li[4] c_msd_p[4] c_msd_s[4]
+thermo_modify flush yes
+
+thermo ${Nfreq}
+
+dump 1 all custom ${Ndump}  ${rundir}/NVT/dump_custom.${system}.*.dat id element x y z xu yu zu fx fy fz c_PEa
+dump_modify 1 element Li P S
+
+restart ${Ndump} ${rundir}/restart/restart_nvt_${system}.*
+variable Nrun1 equal ${timesteps}
+
+if "${timesteps} > 0 && $(step) == 0" then "velocity all create ${temperature} 42 mom yes rot yes dist gaussian"
+
+run 0
+
+fix integrate all nvt temp ${temperature} ${temperature} 0.1
+if "$(step) < ${Nrun1}" then "run ${Nrun1} upto"
+unfix integrate
