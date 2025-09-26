@@ -1,4 +1,4 @@
-# Research Data Supporting *"Li-P-S Electrolyte Materials as a Benchmark for Machine-Learned Potentials"*
+# Research Data Supporting "Li-P-S Electrolyte Materials as a Benchmark for Machine-Learned Potentials"
 
 This repository contains code and data supporting the following work: [arXiv link](#).
 
@@ -9,8 +9,7 @@ Its purpose is to provide readers with access to the models and analysis code re
 ## Repository Structure
 
 ### LiPS-25 Dataset
-- The **LiPS-25 benchmark dataset** contains ~13,000 structures of solid-state electrolyte materials along the Li₂S–P₂S₅ pseudo-binary compositional line.  
-- It includes both **crystalline** and **amorphous** configurations, providing comprehensive coverage of the Li-P-S phase space.  
+- The **LiPS-25 benchmark dataset** contains ~13,000 structures of solid-state electrolyte materials along the Li₂S–P₂S₅ pseudo-binary compositional line. It includes both **crystalline** and **amorphous** configurations, providing comprehensive coverage of the Li-P-S phase space.  
 - The full dataset can be found in `data/lips-25`.  
 
 - A filtered subset of **Li₇P₃S₁₁ structures** used for fine-tuning experiments is available in `data/fine-tuning`.  
