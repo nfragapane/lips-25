@@ -2,7 +2,7 @@
 
 This repository contains code and data for a manuscript to be submitted shortly.
 
-Its purpose is to provide readers with access to the models and analysis code required to reproduce the results, as well as to make the dataset and related tasks **open-access** for benchmarking machine-learned interatomic potentials (MLIPs) for the Li-P-S system.
+Its purpose is to provide readers with access to the models and analysis code required to reproduce the results, as well as to make the dataset and related tasks **open-access** for benchmarking machine-learned interatomic potentials for the Li-P-S system.
 
 ---
 
