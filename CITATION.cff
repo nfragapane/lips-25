@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "LiPS-25 dataset and benchmark tasks."
+message: "If you use the LiPS-25 dataset or benchmark tasks, please cite this repository."
 authors:
   - family-names: "Fragapane"
     given-names: "Natascia L."
-title: "LiPS-25"
+title: "LiPS-25: Dataset and Benchmark Suite for Machine-Learned Interatomic Potentials in Li–P–S Systems"
 version: "1.0.0"
 date-released: 2025-07-08
-url: "https://github.com/nfragapane/lips_25"
+url: "https://github.com/nfragapane/lips-25"
